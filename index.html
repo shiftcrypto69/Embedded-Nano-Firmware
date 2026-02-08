@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedded Nano Firmware | shiftcrypto69</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --circuit-green: #2ecc71; --dark-void: #0d1117; --electric-blue: #00d4ff; }
+        body { background-color: var(--dark-void); color: #c9d1d9; font-family: 'JetBrains Mono', monospace; }
+        .hero-section { background: linear-gradient(180deg, #161b22 0%, var(--dark-void) 100%); padding: 80px 0; border-bottom: 1px solid var(--circuit-green); }
+        .code-block { background: #010409; border: 1px solid #30363d; border-radius: 8px; padding: 20px; color: #79c0ff; overflow-x: auto; }
+        .register-table { background: #161b22; color: white; font-size: 0.9rem; }
+        .status-badge { background: var(--circuit-green); color: black; font-weight: bold; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; }
+        .sidebar-card { border-left: 4px solid var(--electric-blue); background: #161b22; padding: 15px; margin-bottom: 20px; }
+        .text-circuit { color: var(--circuit-green); }
+    </style>
+</head>
+<body>
+
+<header class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold text-circuit"><i class="fas fa-microchip"></i> Embedded-Nano-Firmware</h1>
+        <p class="lead text-secondary">Seni pengaturcaraan Bare-Metal: Mengawal elektron di peringkat litar terpadu.</p>
+        <span class="status-badge">LOW-LEVEL ACCESS</span>
+    </div>
+</header>
+
+<main class="container my-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <h3 class="mb-4 text-circuit">01. Konsep Bare-Metal</h3>
+            <p>Berbeza dengan pengaturcaraan PC, peranti berbenam (embedded) memerlukan kod yang berinteraksi terus dengan <strong>Peripheral Registers</strong> tanpa bantuan OS berat.</p>
+            
+            <div class="code-block mb-4">
+                <p class="text-secondary small">// Contoh: Akses Register untuk Blink LED (STM32)</p>
+                <code>
+                    *(uint32_t *)0x40021018 |= (1 << 3);  // Enable Clock for GPIOB <br>
+                    *(uint32_t *)0x40010C00 &= ~(0xF << 0); // Clear Config <br>
+                    *(uint32_t *)0x40010C00 |= (0x2 << 0);  // Set Output Mode
+                </code>
+            </div>
+
+            <h3 class="mb-4 text-circuit">02. Stack & Toolchain</h3>
+            <div class="table-responsive">
+                <table class="table register-table border-secondary">
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Compiler</th>
+                            <th>Flash Tool</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AVR (ATMega)</td>
+                            <td>avr-gcc</td>
+                            <td>avrdude</td>
+                        </tr>
+                        <tr>
+                            <td>ARM (STM32)</td>
+                            <td>arm-none-eabi-gcc</td>
+                            <td>OpenOCD / ST-Link</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sidebar-card shadow-sm">
+                <h5><i class="fas fa-tools me-2"></i> Lab Tools</h5>
+                <ul class="list-unstyled small">
+                    <li>- Osciloscope (Digital)</li>
+                    <li>- Logic Analyzer</li>
+                    <li>- USB-to-TTL (UART)</li>
+                </ul>
+            </div>
+            <div class="sidebar-card shadow-sm" style="border-color: #f1c40f;">
+                <h5><i class="fas fa-link me-2"></i> Hubungan Hub</h5>
+                <p class="small text-secondary">Kod firmware di sini dibungkus sebagai artifacts di <strong>X-Platform-Artifacts</strong> untuk tujuan deployment.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="text-center py-5 border-top border-secondary mt-5 text-secondary">
+    <p>© 2026 Embedded Nano Engineering | shiftcrypto69</p>
+</footer>
+
+</body>
+</html>
